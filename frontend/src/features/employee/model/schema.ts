@@ -43,6 +43,7 @@ export const addEmployeeSchema = z
     email: z.string().refine((val) => val === "" || z.string().email().safeParse(val).success, { message: "Некорректный формат email" }),
 
     departmentId: z.coerce.number().min(1, "Выберите корректное подразделение"),
+    photoUrl: z.string().url("Некорректный URL").optional().or(z.literal("")),
   })
   .refine(
     (data) => {

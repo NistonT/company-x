@@ -15,10 +15,16 @@ export const HeaderEmployee = ({ employee, onClose }: Props) => {
 
       <div className="flex items-center gap-6">
         {employee.photoUrl ? (
-          <img src={employee.photoUrl} alt={employee.fullName} className="w-24 h-24 rounded-full border-4 border-white/30 object-cover" />
+          <img
+            src={employee.photoUrl}
+            alt={employee.fullName}
+            className={`w-24 h-24 rounded-full border-4 ${employee.gender === "Male" ? "border-blue-500" : "border-pink-500"} object-cover`}
+          />
         ) : (
-          <div className="w-24 h-24 rounded-full border-4 border-white/30 bg-white/20 flex items-center justify-center">
-            <UserRound className="w-12 h-12 text-white" />
+          <div
+            className={`w-24 h-24 rounded-full border-4 ${employee.gender === "Male" ? "border-blue-500" : "border-pink-500"} bg-white/20 flex items-center justify-center`}
+          >
+            <UserRound className={`w-12 h-12 ${employee.gender === "Male" ? "text-blue-500" : "text-pink-500"}`} />
           </div>
         )}
 

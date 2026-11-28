@@ -25,6 +25,7 @@ export const useEmployeeForm = () => {
       position: "",
       phone: "",
       email: "",
+      photoUrl: "",
       departmentId: 0,
     },
   });

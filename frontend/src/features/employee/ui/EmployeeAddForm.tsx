@@ -34,6 +34,10 @@ export const EmployeeAddForm = () => {
       <InputForm icon={User} {...register("email")} error={errors.email}>
         Почта
       </InputForm>
+      <InputForm icon={User} {...register("photoUrl")} error={errors.photoUrl}>
+        URL фотографии (необязательно)
+      </InputForm>
+
       <SelectForm icon={Building2} label={"Подразделение"} {...register("departmentId", { valueAsNumber: true })}>
         <option value={0}>Выберите подразделение</option>
         {data
