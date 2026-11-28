@@ -45,20 +45,20 @@ export const TransferModal = ({ employee, departments, isOpen, onClose, onConfir
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none"
+            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 pointer-events-none"
           >
             <div className="bg-white rounded-xl shadow-xl w-full max-w-sm pointer-events-auto">
-              <div className="flex items-center justify-between p-4 border-b">
-                <div className="flex items-center gap-2">
-                  <ArrowRightLeft className="w-5 h-5 text-gray-600" />
-                  <h3 className="font-semibold">Перевод: {employee.fullName}</h3>
+              <div className="flex items-center justify-between p-3 sm:p-4 border-b">
+                <div className="flex items-center gap-2 min-w-0 flex-1">
+                  <ArrowRightLeft className="w-4 h-4 sm:w-5 sm:h-5 text-gray-600 shrink-0" />
+                  <h3 className="font-semibold text-sm sm:text-base truncate">Перевод: {employee.fullName}</h3>
                 </div>
-                <button onClick={onClose} className="p-1 hover:bg-gray-100 rounded">
+                <button onClick={onClose} className="p-1 hover:bg-gray-100 rounded shrink-0">
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="p-4 space-y-3">
+              <div className="p-3 sm:p-4 space-y-3">
                 <SelectForm icon={Building2} label={"Подразделение"} value={deptId} onChange={(e) => setDeptId(Number(e.target.value))}>
                   <option value={0}>Выберите</option>
                   {departments
@@ -80,14 +80,14 @@ export const TransferModal = ({ employee, departments, isOpen, onClose, onConfir
                   />
                 </div>
 
-                <div className="flex justify-end gap-2 pt-2">
-                  <button onClick={onClose} className="px-3 py-1.5 text-sm text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200">
+                <div className="flex flex-col sm:flex-row justify-end gap-2 pt-2">
+                  <button onClick={onClose} className="px-3 py-1.5 text-sm text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 w-full sm:w-auto">
                     Отмена
                   </button>
                   <button
                     onClick={handleSubmit}
                     disabled={loading || !deptId}
-                    className="px-3 py-1.5 text-sm text-white bg-gray-600 rounded-lg hover:bg-gray-700 disabled:opacity-50"
+                    className="px-3 py-1.5 text-sm text-white bg-gray-600 rounded-lg hover:bg-gray-700 disabled:opacity-50 w-full sm:w-auto"
                   >
                     {loading ? "..." : "Перевести"}
                   </button>

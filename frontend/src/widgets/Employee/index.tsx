@@ -31,29 +31,29 @@ export const Employee = () => {
   } = useEmployee();
 
   return (
-    <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-6 p-6">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <h2 className="text-2xl font-bold text-gray-900">Сотрудники</h2>
+    <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4 sm:space-y-6 p-3 sm:p-6">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <h2 className="text-xl sm:text-2xl font-bold text-gray-900">Сотрудники</h2>
           <ExportButton type="employees" employees={employees} />
         </div>
-        <Button onClick={() => setIsAddModalOpen(true)}>
+        <Button onClick={() => setIsAddModalOpen(true)} className="w-full sm:w-auto">
           <Plus className="w-4 h-4" />
-          Добавить сотрудника
+          <span className="hidden sm:inline">Добавить сотрудника</span>
+          <span className="sm:hidden">Добавить</span>
         </Button>
       </div>
 
-      <div className="space-y-4">
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+      <div className="space-y-3 sm:space-y-4">
+        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-3 sm:p-4">
           <div className="flex flex-col sm:flex-row gap-3">
             <SearchTable filter={filter} setFilter={setFilter} placeholder="Поиск по ФИО, таб. номеру, должности..." />
-
             <ShowDeletes showDismissed={showDismissed} setShowDismissed={setShowDismissed} />
           </div>
         </div>
 
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
-          <div className="ag-theme-quartz rounded-lg overflow-hidden border border-gray-200" style={{ height: 600, width: "100%" }}>
+        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-3 sm:p-4">
+          <div className="ag-theme-quartz rounded-lg overflow-hidden border border-gray-200" style={{ height: 400, width: "100%" }}>
             <AgGridReact<IEmployee>
               theme={themeQuartz}
               modules={[AllCommunityModule]}
@@ -70,7 +70,6 @@ export const Employee = () => {
               rowSelection="single"
               pagination={true}
               paginationPageSize={20}
-
               onRowClicked={(event) => {
                 if (event.data) {
                   setSelectedEmployee(event.data);

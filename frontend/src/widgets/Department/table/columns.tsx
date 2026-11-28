@@ -6,33 +6,39 @@ export const columnDefs: ColDef<IDepartment>[] = [
   {
     field: "code",
     headerName: "Код",
-    width: 100,
+    width: 80,
+    minWidth: 60,
   },
   {
     field: "fullName",
     headerName: "Наименование",
     flex: 1,
+    minWidth: 150,
   },
   {
     field: "abbreviation",
-    headerName: "Аббревиатура",
-    flex: 1,
+    headerName: "Аббр.",
+    width: 80,
+    minWidth: 60,
+    hide: true,
   },
   {
     headerName: "Статус",
     field: "liquidatedDate",
-    width: 200,
-    valueGetter: (params) => (params.data?.liquidatedDate ? `Ликвидирован ${params.data.liquidatedDate.split("T")[0]}` : "Активен"),
+    width: 150,
+    minWidth: 120,
+    valueGetter: (params) => (params.data?.liquidatedDate ? `Ликвид. ${params.data.liquidatedDate.split("T")[0]}` : "Активен"),
     cellStyle: (params) => ({
       color: params.data?.liquidatedDate ? "#999" : "#28a745",
+      fontSize: "12px",
     }),
   },
   {
     headerName: "Действия",
-    width: 150,
+    width: 120,
+    minWidth: 100,
     cellRenderer: (params: ICellRendererParams<IDepartment>) => {
       if (params.data?.liquidatedDate) return null;
-
       return <DeleteDepartmentButton departmentId={params.data!.id} />;
     },
   },

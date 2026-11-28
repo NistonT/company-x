@@ -11,7 +11,7 @@ export const DeleteDepartmentButton = ({ departmentId }: Props) => {
   return (
     <m.span
       onClick={() => deleteDepartment(departmentId)}
-      className="relative hover:bg-red-100 hover:text-red-500 active:bg-red-200 transition-colors"
+      className="relative inline-flex items-center justify-center px-2 py-1 sm:px-3 sm:py-1.5 hover:bg-red-100 hover:text-red-500 active:bg-red-200 transition-colors rounded cursor-pointer"
       whileTap={{ scale: 0.9 }}
       transition={{ type: "spring", stiffness: 400, damping: 20 }}
       aria-label="Удалить"
@@ -22,6 +22,7 @@ export const DeleteDepartmentButton = ({ departmentId }: Props) => {
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.5 }}
         transition={{ duration: 0.15 }}
+        className="text-xs sm:text-sm whitespace-nowrap"
       >
         {isLoading ? <span>Ликвидированние...</span> : <span>Ликвидировать</span>}
       </m.div>

@@ -17,13 +17,13 @@ export const NavLink = ({ to, isActive, children, icon: Icon }: Props) => {
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         className={`
-                    relative flex items-center gap-2 px-4 py-2 rounded-lg
-                    text-sm font-medium transition-colors
-                    ${isActive ? "text-gray-950" : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"}
-                  `}
+          relative flex items-center gap-2 px-2 py-2 sm:px-4 sm:py-2 rounded-lg
+          text-xs sm:text-sm font-medium transition-colors whitespace-nowrap
+          ${isActive ? "text-gray-950" : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"}
+        `}
       >
         <Icon className="w-4 h-4" />
-        <span>{children}</span>
+        <span className="hidden sm:inline">{children}</span>
 
         {isActive && (
           <m.div

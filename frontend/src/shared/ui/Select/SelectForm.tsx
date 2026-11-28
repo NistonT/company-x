@@ -19,9 +19,9 @@ export const SelectForm = forwardRef<HTMLSelectElement, Props>(({ icon: Icon, er
       <select
         ref={ref}
         {...props}
-        className={`w-full px-3 py-2 border rounded-lg text-sm transition-colors
-            focus:outline-none focus:ring-2
-            ${error ? "border-red-400 focus:ring-red-500" : "border-gray-950"}`}
+        className={`w-full px-2.5 py-1.5 sm:px-3 sm:py-2 border rounded-lg text-xs sm:text-sm transition-colors focus:outline-none focus:ring-2 ${
+          error ? "border-red-400 focus:ring-red-500" : "border-gray-950"
+        }`}
       >
         {children}
       </select>

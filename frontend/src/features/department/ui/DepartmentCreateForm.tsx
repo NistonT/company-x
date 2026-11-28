@@ -12,14 +12,14 @@ export const DepartmentCreateForm = () => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
       onSubmit={handleSubmit(onSubmit)}
-      className="bg-white rounded-xl border border-gray-200 shadow-sm p-5 space-y-4"
+      className="bg-white rounded-xl border border-gray-200 shadow-sm p-4 sm:p-5 space-y-3 sm:space-y-4"
     >
       <div className="flex items-center gap-2 text-gray-900 font-semibold">
         <Building2 className="w-4 h-4 text-gray-950" />
-        <span>Новое подразделение</span>
+        <span className="text-sm sm:text-base">Новое подразделение</span>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
         <InputForm icon={Hash} error={errors.code} {...register("code")} placeholder="0000" maxLength={4}>
           Код подразделения
         </InputForm>
@@ -31,7 +31,7 @@ export const DepartmentCreateForm = () => {
         </InputForm>
       </div>
 
-      <ButtonForm isLoading={isLoading} type="submit">
+      <ButtonForm isLoading={isLoading} type="submit" className="w-full sm:w-auto">
         Создать подразделение
       </ButtonForm>
     </m.form>

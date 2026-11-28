@@ -1,7 +1,7 @@
 import { useGetAllQuery } from "@/entities/departments/api/departmentsApi";
 import { useGetAllEmployeesQuery, useMoveEmployeesMutation } from "@/entities/employees/api/employeesApi";
 import type { IEmployee } from "@/entities/employees/model/types";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { getEmployeeColumns } from "../table/column";
 
@@ -51,6 +51,18 @@ export const useEmployee = () => {
   const columnDefs = useMemo(() => getEmployeeColumns(), []);
 
   const filteredData = showDismissed ? employees : employees.filter((d) => d.isActive);
+
+  useEffect(() => {
+    if (isAddModalOpen) {
+      document.body.classList.add("overflow-hidden");
+    } else {
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    return () => {
+      document.body.classList.remove("overflow-hidden");
+    };
+  }, [isAddModalOpen]);
 
   return {
     employees,

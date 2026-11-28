@@ -10,9 +10,8 @@ export const Main = () => {
 
       <Statistics stats={stats} />
 
-      <div className="max-w-7xl mx-auto px-6 py-12 space-y-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6 sm:space-y-8">
         <Movements chartData={chartData} />
-
         <Transactions chartData={chartData} />
       </div>
     </div>

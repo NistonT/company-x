@@ -18,7 +18,9 @@ export const InputForm = forwardRef<HTMLInputElement, Props>(({ children, error,
       </label>
       <input
         ref={ref}
-        className={`w-full px-3 py-2 border rounded-lg text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-gray-950 ${error ? "border-red-400 focus:ring-red-500" : "border-gray-300 focus:border-gray-700"}`}
+        className={`w-full px-2.5 py-1.5 sm:px-3 sm:py-2 border rounded-lg text-xs sm:text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-gray-950 ${
+          error ? "border-red-400 focus:ring-red-500" : "border-gray-300 focus:border-gray-700"
+        }`}
         {...props}
       />
       {error && (

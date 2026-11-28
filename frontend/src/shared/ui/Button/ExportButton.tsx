@@ -30,11 +30,11 @@ export const ExportButton = ({ type, employees, departments, reports }: ExportBu
   return (
     <button
       onClick={handleExport}
-      className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-green-700 bg-green-50 border border-green-200 rounded-lg hover:bg-green-100 transition-colors"
+      className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-2 sm:px-3 sm:py-2 text-xs sm:text-sm font-medium text-green-700 bg-green-50 border border-green-200 rounded-lg hover:bg-green-100 transition-colors"
       title="Экспорт в Excel"
     >
       <FileSpreadsheet className="w-4 h-4" />
-      Excel
+      <span className="hidden sm:inline">Excel</span>
     </button>
   );
 };

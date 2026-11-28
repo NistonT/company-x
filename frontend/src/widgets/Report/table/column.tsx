@@ -7,8 +7,9 @@ export type ReportRow = IReportItem & { type: string };
 export const getReportColumns = (): ColDef<ReportRow>[] => [
   {
     field: "type",
-    headerName: "Тип перемещения",
-    width: 180,
+    headerName: "Тип",
+    width: 120,
+    minWidth: 100,
     cellRenderer: (params: ICellRendererParams<ReportRow>) => {
       const config = typeConfig[params.value as string] || {
         label: params.value,
@@ -16,38 +17,45 @@ export const getReportColumns = (): ColDef<ReportRow>[] => [
         bg: "bg-gray-100",
       };
       return (
-        <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold ${config.bg} ${config.color}`}>{config.label}</span>
+        <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-semibold ${config.bg} ${config.color}`}>{config.label}</span>
       );
     },
   },
   {
     field: "tabNumber",
-    headerName: "Таб. номер",
-    width: 130,
-    cellStyle: { fontWeight: 600 },
+    headerName: "Таб. №",
+    width: 90,
+    minWidth: 70,
+    cellStyle: { fontWeight: 600, fontSize: "12px" },
   },
   {
     field: "fullName",
     headerName: "ФИО",
     flex: 1,
-    minWidth: 200,
+    minWidth: 150,
+    cellStyle: { fontSize: "12px" },
   },
   {
     field: "departmentName",
     headerName: "Подразделение",
     flex: 1,
-    minWidth: 180,
+    minWidth: 120,
+    cellStyle: { fontSize: "12px" },
   },
   {
     field: "position",
     headerName: "Должность",
-    width: 180,
+    width: 150,
+    minWidth: 100,
     valueFormatter: (params: ValueFormatterParams<ReportRow>) => params.value || "—",
+    cellStyle: { fontSize: "12px" },
   },
   {
     field: "eventDate",
-    headerName: "Дата события",
-    width: 140,
+    headerName: "Дата",
+    width: 100,
+    minWidth: 80,
     valueFormatter: (params: ValueFormatterParams<ReportRow>) => (params.value ? new Date(params.value).toLocaleDateString("ru-RU") : "—"),
+    cellStyle: { fontSize: "12px" },
   },
 ];

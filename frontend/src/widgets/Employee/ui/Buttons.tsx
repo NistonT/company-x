@@ -13,12 +13,13 @@ export const Buttons = ({ employee, onTransfer, onFire, onClose }: Props) => {
   return (
     <>
       {employee.isActive && (
-        <div className="p-6 border-t border-gray-100 bg-gray-50 flex justify-end gap-3">
+        <div className="p-3 sm:p-6 border-t border-gray-100 bg-gray-50 flex flex-col sm:flex-row justify-end gap-2 sm:gap-3">
           <Button
             onClick={() => {
               onTransfer(employee);
               onClose();
             }}
+            className="w-full sm:w-auto"
           >
             <ArrowRightLeft className="w-4 h-4" />
             Перевести
@@ -28,9 +29,10 @@ export const Buttons = ({ employee, onTransfer, onFire, onClose }: Props) => {
               onFire(employee);
               onClose();
             }}
+            className="w-full sm:w-auto"
           >
             <UserX className="w-4 h-4" />
-            Уволить
+            Ликвидировать
           </Button>
         </div>
       )}

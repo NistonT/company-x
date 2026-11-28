@@ -30,16 +30,16 @@ export const Report = () => {
   }, [reports]);
 
   return (
-    <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-6 p-6">
-      <div className="flex items-center gap-3">
-        <h2 className="text-2xl font-bold text-gray-900">Отчет по кадровым перемещениям</h2>
+    <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4 sm:space-y-6 p-3 sm:p-6">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+        <h2 className="text-xl sm:text-2xl font-bold text-gray-900">Отчет по кадровым перемещениям</h2>
         <ExportButton type="report" reports={reports} />
       </div>
 
       <ReportGenerateForm />
       {!isLoading && !error && (
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
-          <div className="ag-theme-quartz rounded-lg overflow-hidden border border-gray-200" style={{ height: 600, width: "100%" }}>
+        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-3 sm:p-4">
+          <div className="ag-theme-quartz rounded-lg overflow-hidden border border-gray-200" style={{ height: 400, width: "100%" }}>
             <AgGridReact<ReportRow>
               theme={themeQuartz}
               rowData={flatData}
@@ -68,9 +68,9 @@ export const Report = () => {
           </div>
 
           {flatData.length === 0 && (
-            <div className="text-center py-12">
-              <FileText className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-              <p className="text-gray-500">Нет данных за выбранный период</p>
+            <div className="text-center py-8 sm:py-12">
+              <FileText className="w-10 h-10 sm:w-12 sm:h-12 text-gray-300 mx-auto mb-2 sm:mb-3" />
+              <p className="text-sm sm:text-base text-gray-500">Нет данных за выбранный период</p>
               <p className="text-xs text-gray-400 mt-1">Попробуйте изменить диапазон дат</p>
             </div>
           )}

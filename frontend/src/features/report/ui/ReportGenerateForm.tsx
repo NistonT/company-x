@@ -7,21 +7,25 @@ export const ReportGenerateForm = () => {
 
   return (
     <form>
-      <InputForm icon={Calendar} type="date" {...register("startDate")}>
-        С даты
-      </InputForm>
-      <InputForm icon={Calendar} type="date" {...register("endDate")}>
-        По дату
-      </InputForm>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+        <InputForm icon={Calendar} type="date" {...register("startDate")}>
+          С даты
+        </InputForm>
+        <InputForm icon={Calendar} type="date" {...register("endDate")}>
+          По дату
+        </InputForm>
+      </div>
 
       {isLoading && (
         <div className="flex items-center justify-center py-12 text-gray-500">
           <ArrowDownUp className="w-5 h-5 animate-spin mr-2" />
-          Загрузка отчета...
+          <span className="text-sm sm:text-base">Загрузка отчета...</span>
         </div>
       )}
 
-      {error && <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-red-700">Ошибка при загрузке отчета</div>}
+      {error && (
+        <div className="bg-red-50 border border-red-200 rounded-lg p-3 sm:p-4 text-red-700 text-sm sm:text-base">Ошибка при загрузке отчета</div>
+      )}
     </form>
   );
 };

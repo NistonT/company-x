@@ -13,7 +13,7 @@ export const Header = () => {
       transition={{ duration: 0.4, ease: "easeOut" }}
       className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-200 shadow-sm"
     >
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
         <Logo />
 
         <nav className="flex items-center gap-1">
