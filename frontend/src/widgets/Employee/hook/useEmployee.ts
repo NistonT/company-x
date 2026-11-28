@@ -12,6 +12,7 @@ export const useEmployee = () => {
 
   const [filter, setFilter] = useState<string>("");
   const [showDismissed, setShowDismissed] = useState<boolean>(true);
+  const [isAddModalOpen, setIsAddModalOpen] = useState<boolean>(false);
 
   const [selectedEmployee, setSelectedEmployee] = useState<IEmployee | null>(null);
   const [transferEmployee, setTransferEmployee] = useState<IEmployee | null>(null);
@@ -68,5 +69,7 @@ export const useEmployee = () => {
     handleFire,
     columnDefs,
     filteredData,
+    isAddModalOpen,
+    setIsAddModalOpen,
   };
 };

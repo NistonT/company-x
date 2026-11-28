@@ -4,7 +4,6 @@ import { AllCommunityModule, themeQuartz } from "ag-grid-community";
 import { AgGridReact } from "ag-grid-react";
 import { Plus } from "lucide-react";
 import { m } from "motion/react";
-import { useState } from "react";
 import { useEmployee } from "./hook/useEmployee";
 import { getEmployeeRowStyle } from "./table/column";
 import { AddEmployeeModal, FireModal, ModalEmployee, ShowDeletes, TransferModal } from "./ui";
@@ -27,9 +26,9 @@ export const Employee = () => {
     handleFire,
     columnDefs,
     filteredData,
+    isAddModalOpen,
+    setIsAddModalOpen,
   } = useEmployee();
-
-  const [isAddModalOpen, setIsAddModalOpen] = useState<boolean>(false);
 
   return (
     <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-6 p-6">
