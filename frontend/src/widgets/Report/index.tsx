@@ -2,8 +2,7 @@ import type { RootState } from "@/app/store/store";
 import { useGetReportsEmployeesQuery } from "@/entities/employees/api/employeesApi";
 import { ReportGenerateForm } from "@/features/report/ui/ReportGenerateForm";
 import { ExportButton } from "@/shared/ui";
-import "ag-grid-community/styles/ag-grid.css";
-import "ag-grid-community/styles/ag-theme-quartz.css";
+import { themeQuartz } from "ag-grid-community";
 import { AgGridReact } from "ag-grid-react";
 import { FileText } from "lucide-react";
 import { m } from "motion/react";
@@ -42,6 +41,7 @@ export const Report = () => {
         <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
           <div className="ag-theme-quartz rounded-lg overflow-hidden border border-gray-200" style={{ height: 600, width: "100%" }}>
             <AgGridReact<ReportRow>
+              theme={themeQuartz}
               rowData={flatData}
               columnDefs={columnDefs}
               defaultColDef={{

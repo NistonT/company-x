@@ -2,8 +2,7 @@ import { useGetAllQuery } from "@/entities/departments/api/departmentsApi";
 import { IDepartment } from "@/entities/departments/model/types";
 import { DepartmentCreateForm } from "@/features/department/ui/DepartmentCreateForm";
 import { ExportButton, FooterStatistics, SearchTable } from "@/shared/ui";
-import "ag-grid-community/styles/ag-grid.css";
-import "ag-grid-community/styles/ag-theme-quartz.css";
+import { themeQuartz } from "ag-grid-community";
 import { AgGridReact } from "ag-grid-react";
 import { m } from "motion/react";
 import { useState } from "react";
@@ -37,6 +36,7 @@ export const Department = () => {
       <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
         <div className="ag-theme-quartz rounded-lg overflow-hidden border border-gray-200" style={{ height: 500, width: "100%" }}>
           <AgGridReact<IDepartment>
+            theme={themeQuartz}
             rowData={filteredData}
             columnDefs={columnDefs}
             getRowStyle={getRowStyle}
