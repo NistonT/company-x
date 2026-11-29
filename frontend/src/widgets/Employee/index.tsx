@@ -1,12 +1,12 @@
 import type { IEmployee } from "@/entities/employees/model/types";
-import { Button, ExportButton, FooterStatistics, SearchTable } from "@/shared/ui";
+import { Button, ExportButton, FooterStatistics, HeaderMedium, SearchTable } from "@/shared/ui";
 import { AllCommunityModule, themeQuartz } from "ag-grid-community";
 import { AgGridReact } from "ag-grid-react";
 import { Plus } from "lucide-react";
 import { m } from "motion/react";
 import { useEmployee } from "./hook/useEmployee";
 import { getEmployeeRowStyle } from "./table/column";
-import { AddEmployeeModal, FireModal, ModalEmployee, ShowDeletes, TransferModal } from "./ui";
+import { AddEmployeeModal, FireModal, ModalEmployee, ShowDeleted, TransferModal } from "./ui";
 
 export const Employee = () => {
   const {
@@ -31,10 +31,10 @@ export const Employee = () => {
   } = useEmployee();
 
   return (
-    <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4 sm:space-y-6 p-3 sm:p-6">
+    <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4 sm:space-y-6 p-3 sm:p-6 bg-gray-50 dark:bg-gray-950 min-h-screen">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-center gap-2 sm:gap-3">
-          <h2 className="text-xl sm:text-2xl font-bold text-gray-900">Сотрудники</h2>
+          <HeaderMedium>Сотрудники</HeaderMedium>
           <ExportButton type="employees" employees={employees} />
         </div>
         <Button onClick={() => setIsAddModalOpen(true)} className="w-full sm:w-auto">
@@ -45,15 +45,18 @@ export const Employee = () => {
       </div>
 
       <div className="space-y-3 sm:space-y-4">
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-3 sm:p-4">
+        <div className="bg-white dark:bg-gray-900 rounded-lg shadow-sm border border-gray-200 dark:border-gray-800 p-3 sm:p-4">
           <div className="flex flex-col sm:flex-row gap-3">
             <SearchTable filter={filter} setFilter={setFilter} placeholder="Поиск по ФИО, таб. номеру, должности..." />
-            <ShowDeletes showDismissed={showDismissed} setShowDismissed={setShowDismissed} />
+            <ShowDeleted showDismissed={showDismissed} setShowDismissed={setShowDismissed} />
           </div>
         </div>
 
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-3 sm:p-4">
-          <div className="ag-theme-quartz rounded-lg overflow-hidden border border-gray-200" style={{ height: 400, width: "100%" }}>
+        <div className="bg-white dark:bg-gray-900 rounded-lg shadow-sm border border-gray-200 dark:border-gray-800 p-3 sm:p-4">
+          <div
+            className="ag-theme-quartz rounded-lg overflow-hidden border border-gray-200 dark:border-gray-800"
+            style={{ height: 400, width: "100%" }}
+          >
             <AgGridReact<IEmployee>
               theme={themeQuartz}
               modules={[AllCommunityModule]}

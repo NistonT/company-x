@@ -34,7 +34,7 @@ export const ModalEmployee = ({ employee, isOpen, onClose, onTransfer, onFire }:
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
             className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 pointer-events-none"
           >
-            <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl pointer-events-auto overflow-hidden max-h-[95vh] sm:max-h-[90vh] flex flex-col">
+            <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-2xl pointer-events-auto overflow-hidden max-h-[95vh] sm:max-h-[90vh] flex flex-col">
               <div className="shrink-0">
                 <HeaderEmployee employee={employee} onClose={onClose} />
               </div>

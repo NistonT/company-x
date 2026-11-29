@@ -7,14 +7,14 @@ export const getEmployeeColumns = (): ColDef<IEmployee>[] => [
     headerName: "Таб. №",
     width: 90,
     minWidth: 70,
-    cellStyle: { fontWeight: 600, color: "#374151", fontSize: "12px" },
+    cellStyle: { fontWeight: 600, color: "var(--ag-foreground-color)", fontSize: "12px" },
   },
   {
     field: "fullName",
     headerName: "ФИО",
     flex: 1,
     minWidth: 150,
-    cellStyle: { color: "#111827" },
+    cellStyle: { color: "var(--ag-foreground-color)" },
   },
   {
     field: "age",
@@ -22,7 +22,7 @@ export const getEmployeeColumns = (): ColDef<IEmployee>[] => [
     width: 80,
     minWidth: 60,
     valueFormatter: (params) => (params.value ? `${params.value}` : "—"),
-    cellStyle: { fontSize: "12px" },
+    cellStyle: { fontSize: "12px", color: "var(--ag-foreground-color)" },
   },
   {
     field: "tenureYears",
@@ -30,21 +30,21 @@ export const getEmployeeColumns = (): ColDef<IEmployee>[] => [
     width: 80,
     minWidth: 60,
     valueFormatter: (params) => (params.value ? `${params.value}` : "—"),
-    cellStyle: { fontSize: "12px" },
+    cellStyle: { fontSize: "12px", color: "var(--ag-foreground-color)" },
   },
   {
     field: "departmentName",
     headerName: "Подразделение",
     flex: 1,
     minWidth: 120,
-    cellStyle: { fontSize: "12px" },
+    cellStyle: { fontSize: "12px", color: "var(--ag-foreground-color)" },
   },
   {
     field: "position",
     headerName: "Должность",
     width: 150,
     minWidth: 100,
-    cellStyle: { fontSize: "12px" },
+    cellStyle: { fontSize: "12px", color: "var(--ag-foreground-color)" },
   },
   {
     headerName: "Статус",
@@ -57,9 +57,9 @@ export const getEmployeeColumns = (): ColDef<IEmployee>[] => [
 
       return (
         <div className="flex items-center gap-1 sm:gap-2">
-          <div className={`w-2 h-2 rounded-full ${isActive ? "bg-green-500" : "bg-gray-400"}`} />
-          <span className={`text-xs sm:text-sm font-medium ${isActive ? "text-green-500" : "text-gray-500"}`}>
-            {isActive ? "Работает" : `Уволен ${date}`}
+          <div className={`w-2 h-2 rounded-full ${isActive ? "bg-green-500" : "bg-gray-400 dark:bg-gray-600"}`} />
+          <span className={`text-xs sm:text-sm font-medium ${isActive ? "text-green-500 dark:text-green-400" : "text-gray-500 dark:text-gray-400"}`}>
+            {isActive ? "Работает" : `Ликвид. ${date}`}
           </span>
         </div>
       );
@@ -72,7 +72,7 @@ export const getEmployeeRowStyle = (params: { data?: IEmployee }): RowStyle | un
   if (params.data && !params.data.isActive) {
     return {
       opacity: 0.6,
-      backgroundColor: "#f9fafb",
+      backgroundColor: "var(--ag-row-inactive-bg)",
     };
   }
 

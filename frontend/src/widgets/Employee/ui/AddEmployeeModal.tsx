@@ -26,8 +26,8 @@ export const AddEmployeeModal = ({ isOpen, onClose }: Props) => {
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
             className="fixed inset-0 z-50 flex items-start justify-center p-2 sm:p-4 pointer-events-none"
           >
-            <div className="bg-white rounded-xl shadow-xl w-full max-w-2xl pointer-events-auto overflow-hidden max-h-[95vh] sm:max-h-[90vh] flex flex-col">
-              <div className="flex items-center justify-between p-3 sm:p-4 border-b bg-linear-to-r from-gray-600 to-gray-700 text-white shrink-0">
+            <div className="bg-white dark:bg-gray-900 rounded-xl shadow-xl w-full max-w-2xl pointer-events-auto overflow-hidden max-h-[95vh] sm:max-h-[90vh] flex flex-col">
+              <div className="flex items-center justify-between p-3 sm:p-4 border-b dark:border-gray-800 bg-linear-to-r from-gray-600 to-gray-700 text-white shrink-0">
                 <div className="flex items-center gap-2">
                   <UserPlus className="w-4 h-4 sm:w-5 sm:h-5" />
                   <h3 className="font-semibold text-base sm:text-lg">Добавить сотрудника</h3>

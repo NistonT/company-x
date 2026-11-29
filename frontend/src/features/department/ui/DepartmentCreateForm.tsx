@@ -12,10 +12,10 @@ export const DepartmentCreateForm = () => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
       onSubmit={handleSubmit(onSubmit)}
-      className="bg-white rounded-xl border border-gray-200 shadow-sm p-4 sm:p-5 space-y-3 sm:space-y-4"
+      className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm p-4 sm:p-5 space-y-3 sm:space-y-4"
     >
-      <div className="flex items-center gap-2 text-gray-900 font-semibold">
-        <Building2 className="w-4 h-4 text-gray-950" />
+      <div className="flex items-center gap-2 text-gray-900 dark:text-white font-semibold">
+        <Building2 className="w-4 h-4 text-gray-950 dark:text-gray-300" />
         <span className="text-sm sm:text-base">Новое подразделение</span>
       </div>
 

@@ -5,4 +5,6 @@ import { FooterStatistics } from "./FooterStatistics/FooterStatistics";
 import { InputForm } from "./Input/InputForm";
 import { SearchTable } from "./Search/SearchTable";
 import { SelectForm } from "./Select/SelectForm";
-export { Button, ButtonForm, ExportButton, FooterStatistics, InputForm, SearchTable, SelectForm };
+import { HeaderMedium } from "./Text/HeaderMedium";
+import { Toggle } from "./Theme/Toggle";
+export { Button, ButtonForm, ExportButton, FooterStatistics, HeaderMedium, InputForm, SearchTable, SelectForm, Toggle };

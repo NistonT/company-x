@@ -30,7 +30,7 @@ export const exportEmployeesToExcel = (employees: IEmployee[], fileName: string)
     Должность: emp.position,
     Телефон: emp.phone || "—",
     Email: emp.email || "—",
-    Статус: emp.isActive ? "Работает" : "Уволен",
+    Статус: emp.isActive ? "Работает" : "Ликвидирован",
   }));
 
   exportToExcel(data, fileName);
@@ -53,7 +53,7 @@ export const exportReportToExcel = (reports: IReportGroup[], fileName: string) =
   const workbook = XLSX.utils.book_new();
 
   reports.forEach((group) => {
-    const typeName = group.type === "Hire" ? "Прием" : group.type === "Transfer" ? "Перевод" : "Увольнение";
+    const typeName = group.type === "Hire" ? "Прием" : group.type === "Transfer" ? "Перевод" : "Ликвидирование";
 
     const data: ExportRow[] = group.items.map((item: IReportItem) => ({
       "Таб. номер": item.tabNumber,

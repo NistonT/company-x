@@ -8,12 +8,14 @@ export const columnDefs: ColDef<IDepartment>[] = [
     headerName: "Код",
     width: 80,
     minWidth: 60,
+    cellStyle: { color: "var(--ag-foreground-color)" },
   },
   {
     field: "fullName",
     headerName: "Наименование",
     flex: 1,
     minWidth: 150,
+    cellStyle: { color: "var(--ag-foreground-color)" },
   },
   {
     field: "abbreviation",
@@ -21,6 +23,7 @@ export const columnDefs: ColDef<IDepartment>[] = [
     width: 80,
     minWidth: 60,
     hide: true,
+    cellStyle: { color: "var(--ag-foreground-color)" },
   },
   {
     headerName: "Статус",
@@ -29,7 +32,7 @@ export const columnDefs: ColDef<IDepartment>[] = [
     minWidth: 120,
     valueGetter: (params) => (params.data?.liquidatedDate ? `Ликвид. ${params.data.liquidatedDate.split("T")[0]}` : "Активен"),
     cellStyle: (params) => ({
-      color: params.data?.liquidatedDate ? "#999" : "#28a745",
+      color: params.data?.liquidatedDate ? "var(--text-muted)" : "var(--text-success)",
       fontSize: "12px",
     }),
   },
@@ -46,7 +49,7 @@ export const columnDefs: ColDef<IDepartment>[] = [
 
 export const getRowStyle = (params: { data?: IDepartment }) => {
   if (params.data?.liquidatedDate) {
-    return { opacity: 0.5, backgroundColor: "#f5f5f5" };
+    return { opacity: 0.5, backgroundColor: "var(--ag-row-inactive-bg)" };
   }
   return undefined;
 };

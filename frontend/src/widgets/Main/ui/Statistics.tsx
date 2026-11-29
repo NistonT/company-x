@@ -13,7 +13,7 @@ export const Statistics = ({ stats }: Props) => {
         <StatCard icon={Users} label="Активных сотрудников" value={stats.activeEmployees} color="bg-green-500" />
         <StatCard icon={UserPlus} label="Приемов за 30 дней" value={stats.totalHire} color="bg-blue-500" />
         <StatCard icon={ArrowRightLeft} label="Переводов за 30 дней" value={stats.totalTransfer} color="bg-purple-500" />
-        <StatCard icon={UserMinus} label="Увольнений за 30 дней" value={stats.totalFire} color="bg-red-500" />
+        <StatCard icon={UserMinus} label="Ликвидаций за 30 дней" value={stats.totalFire} color="bg-red-500" />
       </div>
     </div>
   );

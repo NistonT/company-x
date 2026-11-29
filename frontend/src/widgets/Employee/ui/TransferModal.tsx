@@ -47,14 +47,14 @@ export const TransferModal = ({ employee, departments, isOpen, onClose, onConfir
             exit={{ opacity: 0, scale: 0.95 }}
             className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 pointer-events-none"
           >
-            <div className="bg-white rounded-xl shadow-xl w-full max-w-sm pointer-events-auto">
-              <div className="flex items-center justify-between p-3 sm:p-4 border-b">
+            <div className="bg-white dark:bg-gray-900 rounded-xl shadow-xl w-full max-w-sm pointer-events-auto">
+              <div className="flex items-center justify-between p-3 sm:p-4 border-b dark:border-gray-800">
                 <div className="flex items-center gap-2 min-w-0 flex-1">
-                  <ArrowRightLeft className="w-4 h-4 sm:w-5 sm:h-5 text-gray-600 shrink-0" />
-                  <h3 className="font-semibold text-sm sm:text-base truncate">Перевод: {employee.fullName}</h3>
+                  <ArrowRightLeft className="w-4 h-4 sm:w-5 sm:h-5 text-gray-600 dark:text-gray-400 shrink-0" />
+                  <h3 className="font-semibold text-sm sm:text-base text-gray-900 dark:text-white truncate">Перевод: {employee.fullName}</h3>
                 </div>
-                <button onClick={onClose} className="p-1 hover:bg-gray-100 rounded shrink-0">
-                  <X className="w-4 h-4" />
+                <button onClick={onClose} className="p-1 hover:bg-gray-100 dark:hover:bg-gray-800 rounded shrink-0">
+                  <X className="w-4 h-4 text-gray-600 dark:text-gray-400" />
                 </button>
               </div>
 
@@ -71,17 +71,20 @@ export const TransferModal = ({ employee, departments, isOpen, onClose, onConfir
                 </SelectForm>
 
                 <div>
-                  <label className="text-xs font-medium text-gray-700 mb-1 block">Должность</label>
+                  <label className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-1 block">Должность</label>
                   <input
                     type="text"
                     value={position}
                     onChange={(e) => setPosition(e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-lg text-sm"
                   />
                 </div>
 
                 <div className="flex flex-col sm:flex-row justify-end gap-2 pt-2">
-                  <button onClick={onClose} className="px-3 py-1.5 text-sm text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 w-full sm:w-auto">
+                  <button
+                    onClick={onClose}
+                    className="px-3 py-1.5 text-sm text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 w-full sm:w-auto"
+                  >
                     Отмена
                   </button>
                   <button

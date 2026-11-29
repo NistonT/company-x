@@ -13,7 +13,7 @@ export const ButtonForm = forwardRef<HTMLButtonElement, Props>(({ isLoading, chi
       ref={ref}
       disabled={isLoading}
       {...props}
-      className={`inline-flex items-center justify-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg text-xs sm:text-sm font-medium text-white bg-gray-950 hover:bg-gray-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors shadow-sm ${className}`}
+      className={`inline-flex items-center justify-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg text-xs sm:text-sm font-medium text-white dark:text-gray-900 bg-gray-950 dark:bg-white hover:bg-gray-700 dark:hover:bg-gray-200 disabled:opacity-60 disabled:cursor-not-allowed transition-colors shadow-sm ${className}`}
     >
       {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}
       <span className="hidden sm:inline">{isLoading ? "Загрузка..." : children}</span>

@@ -17,14 +17,16 @@ export const ReportGenerateForm = () => {
       </div>
 
       {isLoading && (
-        <div className="flex items-center justify-center py-12 text-gray-500">
-          <ArrowDownUp className="w-5 h-5 animate-spin mr-2" />
+        <div className="flex items-center justify-center py-12 text-gray-500 dark:text-gray-400">
+          <ArrowDownUp className="w-5 h-5 animate-spin mr-2 text-gray-600 dark:text-gray-400" />
           <span className="text-sm sm:text-base">Загрузка отчета...</span>
         </div>
       )}
 
       {error && (
-        <div className="bg-red-50 border border-red-200 rounded-lg p-3 sm:p-4 text-red-700 text-sm sm:text-base">Ошибка при загрузке отчета</div>
+        <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-3 sm:p-4 text-red-700 dark:text-red-400 text-sm sm:text-base">
+          Ошибка при загрузке отчета
+        </div>
       )}
     </form>
   );

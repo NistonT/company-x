@@ -4,4 +4,5 @@ import { Header } from "./Header";
 import { Loader } from "./Loader";
 import { Main } from "./Main";
 import { Report } from "./Report";
-export { Department, Employee, Header, Loader, Main, Report };
+import { Theme } from "./Theme";
+export { Department, Employee, Header, Loader, Main, Report, Theme };

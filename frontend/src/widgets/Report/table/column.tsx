@@ -13,8 +13,8 @@ export const getReportColumns = (): ColDef<ReportRow>[] => [
     cellRenderer: (params: ICellRendererParams<ReportRow>) => {
       const config = typeConfig[params.value as string] || {
         label: params.value,
-        color: "text-gray-700",
-        bg: "bg-gray-100",
+        color: "text-gray-700 dark:text-gray-300",
+        bg: "bg-gray-100 dark:bg-gray-800",
       };
       return (
         <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-semibold ${config.bg} ${config.color}`}>{config.label}</span>
@@ -26,21 +26,21 @@ export const getReportColumns = (): ColDef<ReportRow>[] => [
     headerName: "Таб. №",
     width: 90,
     minWidth: 70,
-    cellStyle: { fontWeight: 600, fontSize: "12px" },
+    cellStyle: { fontWeight: 600, color: "var(--ag-foreground-color)", fontSize: "12px" },
   },
   {
     field: "fullName",
     headerName: "ФИО",
     flex: 1,
     minWidth: 150,
-    cellStyle: { fontSize: "12px" },
+    cellStyle: { color: "var(--ag-foreground-color)" },
   },
   {
     field: "departmentName",
     headerName: "Подразделение",
     flex: 1,
     minWidth: 120,
-    cellStyle: { fontSize: "12px" },
+    cellStyle: { color: "var(--ag-foreground-color)" },
   },
   {
     field: "position",
@@ -48,7 +48,7 @@ export const getReportColumns = (): ColDef<ReportRow>[] => [
     width: 150,
     minWidth: 100,
     valueFormatter: (params: ValueFormatterParams<ReportRow>) => params.value || "—",
-    cellStyle: { fontSize: "12px" },
+    cellStyle: { color: "var(--ag-foreground-color)" },
   },
   {
     field: "eventDate",
@@ -56,6 +56,6 @@ export const getReportColumns = (): ColDef<ReportRow>[] => [
     width: 100,
     minWidth: 80,
     valueFormatter: (params: ValueFormatterParams<ReportRow>) => (params.value ? new Date(params.value).toLocaleDateString("ru-RU") : "—"),
-    cellStyle: { fontSize: "12px" },
+    cellStyle: { color: "var(--ag-foreground-color)" },
   },
 ];

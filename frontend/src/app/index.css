@@ -1,12 +1,42 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:is(.dark *));
+
 :root {
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
+  color-scheme: light;
+  --ag-background-color: #ffffff;
+  --ag-foreground-color: #111827;
+  --ag-border-color: #e5e7eb;
+  --ag-header-background-color: #f9fafb;
+  --ag-header-foreground-color: #111827;
+  --ag-row-hover-color: #f3f4f6;
+  --ag-selected-row-background-color: #e5e7eb;
+  --ag-odd-row-background-color: #f9fafb;
+  --ag-row-inactive-bg: #f9fafb;
+  --text-muted: #6b7280;
+  --text-success: #10b981;
+
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.dark {
+  color-scheme: dark;
+  --ag-background-color: #111827;
+  --ag-foreground-color: #f9fafb;
+  --ag-border-color: #374151;
+  --ag-header-background-color: #1f2937;
+  --ag-header-foreground-color: #f9fafb;
+  --ag-row-hover-color: #1f2937;
+  --ag-selected-row-background-color: #374151;
+  --ag-odd-row-background-color: #0f172a;
+  --ag-row-inactive-bg: #1f2937;
+  --text-muted: #9ca3af;
+  --text-success: #34d399;
 }

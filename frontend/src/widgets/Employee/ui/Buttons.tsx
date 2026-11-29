@@ -13,7 +13,7 @@ export const Buttons = ({ employee, onTransfer, onFire, onClose }: Props) => {
   return (
     <>
       {employee.isActive && (
-        <div className="p-3 sm:p-6 border-t border-gray-100 bg-gray-50 flex flex-col sm:flex-row justify-end gap-2 sm:gap-3">
+        <div className="p-3 sm:p-6 border-t border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50 flex flex-col sm:flex-row justify-end gap-2 sm:gap-3">
           <Button
             onClick={() => {
               onTransfer(employee);
