@@ -27,7 +27,7 @@ export const employeesApi = baseApi.injectEndpoints({
         method: "POST",
         body: data,
       }),
-      invalidatesTags: [{ type: "Employee", id: "LIST" }],
+      invalidatesTags: [{ type: "Employee", id: "LIST" }, "Report"],
     }),
     moveEmployees: build.mutation<IEmployee, IMovementDto>({
       query: (data) => ({
@@ -35,7 +35,7 @@ export const employeesApi = baseApi.injectEndpoints({
         method: "POST",
         body: data,
       }),
-      invalidatesTags: [{ type: "Employee", id: "LIST" }],
+      invalidatesTags: [{ type: "Employee", id: "LIST" }, "Report"],
     }),
     getReportsEmployees: build.query<IReportGroup[], IReportParams>({
       query: (data) => {
@@ -47,6 +47,7 @@ export const employeesApi = baseApi.injectEndpoints({
 
         return `${BASE}/report?${params.toString()}`;
       },
+      providesTags: ["Report"],
     }),
   }),
 });
